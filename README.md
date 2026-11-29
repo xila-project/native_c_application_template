@@ -51,7 +51,9 @@ under `target/core/` to rebuild offline after the first build.
 
 1. Select **Use this template** on GitHub and clone your new repository, or
    clone this repository directly.
-2. Change `app_name` in `mise.toml` to the name of your executable.
+2. Set your package identifier and version in `xila-package.json`. If you rename
+   the executable, update its name in `CMakeLists.txt`, `mise.toml`,
+   `xila-package.json` and `shortcut.json`.
 3. Edit `src/main.c` to implement your application.
 4. Make the repository your own:
    - Replace the header at the top of this README and delete `.github/brand/`,
@@ -60,7 +62,39 @@ under `target/core/` to rebuild offline after the first build.
    - Replace the copyright holder in `LICENSE`, or choose another license.
    - Rewrite the License section below to match.
 
-## Build and check
+## Build a package
+
+Install the package builder on the host.
+
+```sh
+cargo install --locked --git https://github.com/xila-project/package_manager xila-package-builder
+```
+
+Review the mise configuration before trusting it. From the project directory,
+prepare the SDK once for your target.
+
+```sh
+mise trust
+mise run sdk:build
+```
+
+Build a package with the prepared SDK.
+
+```sh
+xila-package build .
+```
+
+The result is `target/example.xila.native-c-app-0.1.0.xpk` for Linux x86-64.
+For another target, set `XILA_SDK_TARGET` when preparing the SDK and pass the
+same triple to `xila-package build . --target <triple>`. Use `--output` to give
+each target a distinct archive path.
+
+Copy the package to a compatible Xila device. For an unsigned local build,
+run `package install <archive> --allow-untrusted` in Xila's shell. To sign the
+package, pass `--signing-key <seed>` on the host and install it with
+`package install <archive> --public-key <public-key>` on the device.
+
+## Build and check an executable
 
 Review the configuration before trusting it. The SDK task fetches Core at the
 exact `core_revision` in `mise.toml` and runs Core's SDK build.

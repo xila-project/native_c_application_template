@@ -5,7 +5,7 @@ if(NOT XILA_SDK_ROOT)
   message(FATAL_ERROR "Configure with the Xila SDK's xila-toolchain.cmake.")
 endif()
 if(NOT XILA_APP_NAME)
-  message(FATAL_ERROR "Set XILA_APP_NAME to the executable name.")
+  set(XILA_APP_NAME hello)
 endif()
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
