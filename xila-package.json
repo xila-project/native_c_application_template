@@ -1,0 +1,19 @@
+{
+  "$schema": "https://raw.githubusercontent.com/xila-project/package_manager/main/schemas/developer-manifest.schema.json",
+  "format_version": 2,
+  "name": "example.xila.native-c-app",
+  "version": "0.1.0",
+  "target": "x86_64-unknown-linux-gnu",
+  "xila_version": "0.1",
+  "capabilities": [],
+  "application": {
+    "entrypoint": "executables/hello.elf",
+    "display_name": "Xila C App",
+    "icon": "",
+    "show_in_launcher": true
+  },
+  "build": {
+    "artifact": "target/xila-package/cmake/{target}/hello.elf",
+    "cmake_toolchain": "target/sdk/{target}/current/cmake/xila-toolchain.cmake"
+  }
+}

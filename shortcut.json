@@ -1,0 +1,9 @@
+{
+  "$schema": "https://raw.githubusercontent.com/xila-project/applications/main/schemas/shell-shortcut.schema.json",
+  "name": "Xila C App",
+  "command": "@bundle/executables/hello.elf",
+  "arguments": [],
+  "terminal": true,
+  "icon_string": "C",
+  "icon_color": [53, 107, 88]
+}
