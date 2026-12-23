@@ -97,8 +97,17 @@ xila-package build . --signing-key <seed> --output signed.xpk
 xila-package verify signed.xpk <public-key>
 ```
 
-[Applications issue #283](https://github.com/xila-project/applications/issues/283)
-tracks support for native archives in the on-device installer.
+The on-device installer accepts a native archive when its target is compatible
+with the target of the firmware. For a signed archive, copy the archive and your
+public key to the device, then run the following command.
+
+```text
+sudo package install <archive> --public-key <public-key>
+```
+
+The executable starts only if the firmware includes the native loader. See
+[Native packages](https://github.com/xila-project/applications/blob/main/executables/package/README.md#native-packages)
+in the documentation of the installer.
 
 ## Build and check an executable
 
@@ -175,8 +184,10 @@ Run `mise run format:c` to format the tracked C sources and headers.
 
 ## Run through Core's host loader
 
-No released Xila build runs native executables yet. Platform support is tracked
-in [xila-project/platforms#115](https://github.com/xila-project/platforms/issues/115).
+The published board images do not include the loader for native executables.
+It is a developer feature (`native-dev`) of
+[Platforms](https://github.com/xila-project/platforms), and it does not sandbox
+the program.
 
 Today you can exercise the Linux x86-64 ELF through Core's
 [SDK host tests](https://github.com/xila-project/core/blob/main/libraries/executable/tests/sdk.rs).
