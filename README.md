@@ -53,7 +53,7 @@ under `target/core/` to rebuild offline after the first build.
    clone this repository directly.
 2. Set your package identifier and version in `xila-package.json`. If you rename
    the executable, update its name in `CMakeLists.txt`, `mise.toml`,
-   `xila-package.json` and `shortcut.json`.
+   `xila-package.json` and `shortcuts/main.json`.
 3. Edit `src/main.c` to implement your application.
 4. Make the repository your own:
    - Replace the header at the top of this README and delete `.github/brand/`,
