@@ -8,7 +8,7 @@ permissions:
 
 jobs:
   quality:
-    uses: xila-project/workspace/.github/workflows/quality.yml@a2b2570fd670644d92d294ebad61152dffcd7fb1
+    uses: xila-project/workspace/.github/workflows/quality.yml@98e5b3f18e7750a4cbf56db8762671cc4a6f57b0
     with:
       extra-task: ci:format-c
 
@@ -32,7 +32,9 @@ jobs:
         with:
           persist-credentials: false
       - name: "Setup | Activate mise"
-        uses: jdx/mise-action@v5.2.8
+        uses: jdx/mise-action@v5.2.2
+        with:
+          version: "2026.12.0"
       - name: "Build | Xila SDK"
         run: mise run sdk:build --install-packages
       - name: "Build | Native application"
@@ -43,6 +45,8 @@ jobs:
         run: mise run build:linked
       - name: "Test | Linked archive contract"
         run: mise run check:linked
+      - name: "Test | Window and C++ programs"
+        run: mise run ci:check-programs
 
   required:
     name: required

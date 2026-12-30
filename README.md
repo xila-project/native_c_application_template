@@ -12,7 +12,9 @@ Build a small C application for the Xila embedded OS. The starter prints a
 greeting and its command-line arguments to stdout. The greeting names the
 `USER` environment variable, then `NAME`, and falls back to `world`. Pass `--fail`
 as the first argument to print a diagnostic to stderr and return status 1.
-Otherwise the app returns status 0.
+Otherwise the app returns status 0. A second program opens a window with a button,
+and both programs can be C++: see [Open a window](#open-a-window) and
+[Use C++](#use-c).
 
 The example reads the environment with plain `getenv`; `setenv` and `unsetenv`
 work the same way. Include `<stdlib.h>` from the SDK, whose `getenv` declaration
@@ -61,6 +63,40 @@ under `target/core/` to rebuild offline after the first build.
    - Replace the "Part of Xila" footer at the bottom of this README.
    - Replace the copyright holder in `LICENSE`, or choose another license.
    - Rewrite the License section below to match.
+
+### Open a window
+
+`src/window.c` opens a window with a label and a button. Each press of the button
+updates the label. Select this program in `CMakeLists.txt`.
+
+```cmake
+  set(XILA_APP_PROGRAM window)
+```
+
+The launcher opens the text program in a terminal. Set `terminal` to `false` in
+`shortcuts/main.json`, because a window does not need one. The name and the icon
+of the running application are in `src/window.c`.
+
+The firmware must include graphics. The
+[SDK documentation](https://github.com/xila-project/core/blob/main/libraries/abi/application/sdk/README.md)
+describes the calls of `xila/graphics.h`.
+
+### Use C++
+
+Rename the source file. Both programs are valid C and C++.
+
+```sh
+git mv src/main.c src/main.cpp
+```
+
+`CMakeLists.txt` finds the new name. It disables exceptions, run-time type
+information and the guards of static variables in functions, because the SDK has
+no C++ library. There is also no `operator new`. The constructors and destructors
+of static objects run.
+
+The task `ci:check-programs` builds the two C files of the starter as C and as
+C++. Delete the task and its step in the workflow when you rename or delete one
+of these files.
 
 ## Build a package
 
@@ -180,7 +216,7 @@ xila::executable::linked_executable!(unsafe pub Hello => xila_linked_hello, excl
 including after a cancellation, while application-owned C `static` variables
 persist across launches of the same program.
 
-Run `mise run format:c` to format the tracked C sources and headers.
+Run `mise run format:c` to format the tracked C and C++ sources and headers.
 
 ## Run through Core's host loader
 
