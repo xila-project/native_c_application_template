@@ -32,12 +32,12 @@ int main(void) {
     uint32_t size;
     // The application sleeps here until the window has an event.
     if (xila_graphics_window_wait_event(window, UINT32_MAX) != 0 ||
-        xila_graphics_window_pop_event(window, XilaGraphicsEVENT_RECORD_VERSION,
-                                       (uint8_t *)&event, sizeof(event),
-                                       &size) != 0) {
+        xila_graphics_window_pop_event(
+            window, XILA_GRAPHICS_EVENT_RECORD_VERSION, (uint8_t *)&event,
+            sizeof(event), &size) != 0) {
       return 1;
     }
-    if (event.kind == XilaGraphicsEVENT_CLOSE_REQUESTED) {
+    if (event.kind == XILA_GRAPHICS_EVENT_CLOSE_REQUESTED) {
       return 0;
     }
     if (event.kind == XILA_GRAPHICS_EVENT_CODE_CLICKED &&

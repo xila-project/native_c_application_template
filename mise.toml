@@ -1,6 +1,6 @@
 [vars]
 app_name = "hello"
-core_revision = "a13078196cfd03be699d072f6c0d2277def2ffb3"
+core_revision = "9c4eadfb3a0fba873baffdebb61264b90b3f1cc8"
 # Entry symbol of the statically linked archive: a C identifier derived from app_name.
 linked_entry = "xila_linked_{{ vars.app_name }}"
 host_target = "x86_64-unknown-linux-gnu"
