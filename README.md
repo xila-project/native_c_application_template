@@ -1,14 +1,14 @@
 <h1>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/brand/header-dark.svg">
-  <img src=".github/brand/header-light.svg" alt="Xila Native C app template — A C starter for your first native Xila application." width="1280">
+  <img src=".github/brand/header-light.svg" alt="Xila Native C app template - A C and C++ starter for your first native Xila application." width="1280">
 </picture>
 </h1>
 
 [Documentation](https://www.xila.dev/docs/) ·
 [Community](https://matrix.to/#/#xila:anneraud.fr)
 
-Build a small C application for the Xila embedded OS. The starter prints a
+Build a small C or C++ application for the Xila embedded OS. The starter prints a
 greeting and its command-line arguments to stdout. The greeting names the
 `USER` environment variable, then `NAME`, and falls back to `world`. Pass `--fail`
 as the first argument to print a diagnostic to stderr and return status 1.
@@ -67,15 +67,14 @@ under `target/core/` to rebuild offline after the first build.
 ### Open a window
 
 `src/window.c` opens a window with a label and a button. Each press of the button
-updates the label. Select this program in `CMakeLists.txt`.
+updates the label. To use this program, make these two changes together:
 
-```cmake
-  set(XILA_APP_PROGRAM window)
-```
+1. In `CMakeLists.txt`, change `set(XILA_APP_PROGRAM main)` to
+   `set(XILA_APP_PROGRAM window)`.
+2. In `shortcuts/main.json`, change `"terminal": true` to `"terminal": false`. The
+   launcher then opens no terminal beside the window.
 
-The launcher opens the text program in a terminal. Set `terminal` to `false` in
-`shortcuts/main.json`, because a window does not need one. The name and the icon
-of the running application are in `src/window.c`.
+The name and the icon of the running application are in `src/window.c`.
 
 The firmware must include graphics. The
 [SDK documentation](https://github.com/xila-project/core/blob/main/libraries/abi/application/sdk/README.md)
@@ -94,13 +93,13 @@ information and the guards of static variables in functions, because the SDK has
 no C++ library. There is also no `operator new`. The constructors and destructors
 of static objects run.
 
-The task `ci:check-programs` builds the two C files of the starter as C and as
-C++. Delete the task and its step in the workflow when you rename or delete one
-of these files.
+The task `ci:check-programs` builds `src/main.c` and `src/window.c` as C and as C++.
+It ignores a file that you rename or delete. Delete the task and its step in the
+workflow when your program is not valid in both languages.
 
 ## Build a package
 
-Install the package builder on the host.
+Install the package builder on the host. This step needs Rust.
 
 ```sh
 cargo install --locked --git https://github.com/xila-project/package_manager xila-package-builder
@@ -125,12 +124,15 @@ For another target, set `XILA_SDK_TARGET` when preparing the SDK and pass the
 same triple to `xila-package build . --target <triple>`. Use `--output` to give
 each target a distinct archive path.
 
+The builder does not replace a package. Before you build the same version again,
+delete the old package or give another path with `--output`.
+
 To check the archive signature on the host, build with a signing seed and
 verify the result with the corresponding public key.
 
 ```sh
-xila-package build . --signing-key <seed> --output signed.xpk
-xila-package verify signed.xpk <public-key>
+xila-package build . --signing-key <seed> --output target/signed.xpk
+xila-package verify target/signed.xpk <public-key>
 ```
 
 The on-device installer accepts a native archive when its target is compatible

@@ -183,6 +183,8 @@ sdk="target/sdk/$target/current"
 test -f "$sdk/cmake/xila-toolchain.cmake" || { echo "Run mise run sdk:build for $target first." >&2; exit 1; }
 sdk=$(cd "$sdk" && pwd -P)
 for program in main window; do
+  # A program that is C++ already, or deleted, needs no check here.
+  [ -f "src/$program.c" ] || continue
   for language in c cpp; do
     copy="target/programs/$program-$language"
     build="$sdk/build-$program-$language"
